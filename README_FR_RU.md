@@ -93,3 +93,16 @@ Remplacer `VOTRE_COMPTE` par ton nom d'utilisateur. Ne pas inclure `*.db`, `bin/
 - Authentification Basic par session de navigateur (non stockée dans localStorage), seulement sous HTTPS.
 - Pas d'envoi réel d'e-mails, pas de paiement, pas de déploiement en production.
 - `EnsureCreated()` simplifie le démarrage initial ; pour faire évoluer le schéma après déploiement, utiliser des migrations EF Core plutôt que de supprimer la base.
+
+
+## Управление версиями проекта
+
+Для управления версиями программного проекта «Туристическое агентство» используется система Git.
+
+Основные технологии проекта:
+- C#;
+- ASP.NET Core;
+- SQLite;
+- HTML, CSS, JavaScript.
+
+Разработка проекта продолжается.
