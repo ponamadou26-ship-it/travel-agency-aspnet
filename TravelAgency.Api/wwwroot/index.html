@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Туристическое агентство: туры, бронирование и индивидуальные заявки.">
+  <title>Туристическое агентство — подбор и бронирование туров</title>
+  <link rel="stylesheet" href="/styles.css?v=ru3">
+</head>
+<body>
+<header class="topbar">
+  <a class="identity" href="/"><span class="logo" aria-hidden="true">✦</span><span>ТУРИСТИЧЕСКОЕ <b>АГЕНТСТВО</b><small>Подбор и бронирование путешествий</small></span></a>
+  <nav aria-label="Главное меню"><a href="#tours">Туры</a><a href="#workspace">Личный кабинет</a></nav>
+  <div class="session" id="sessionName">Не авторизован</div>
+</header>
+<main>
+ <section class="hero"><div class="hero-copy"><h1>Откройте мир путешествий.<br><em>Ваш отдых начинается здесь.</em></h1><p>Выбирайте туры, планируйте поездки и отслеживайте заявки. Наши менеджеры помогут организовать путешествие.</p><a class="primary link-btn" href="#tours">Смотреть туры →</a></div><div class="hero-art"><div class="orb"></div><div class="hero-ticket"><div class="stamp">✈</div><span>ТУРИСТИЧЕСКОЕ АГЕНТСТВО</span><strong>Откройте новые горизонты</strong><small>Париж · Стамбул · Каир · Дубай · Пекин</small></div></div></section>
+ <section class="section" id="tours"><div class="section-head"><div><p class="eyebrow">КАТАЛОГ ТУРОВ</p><h2>Доступные путешествия</h2></div><span class="tag" id="tourCount">Загрузка…</span></div><div class="cards" id="tourCards"></div></section>
+ <section class="section workspace" id="workspace"><div class="section-head"><div><p class="eyebrow">ЛИЧНЫЙ КАБИНЕТ</p><h2>Управление поездками</h2></div><span class="tag" id="roleTag">Требуется вход</span></div><div class="layout">
+  <aside class="panel login"><h3>Вход в систему</h3><p>Для учебной версии используются локальные учётные записи. Реальная оплата не подключена.</p><form id="loginForm"><label>Электронная почта<input required type="email" id="loginEmail" placeholder="manager@travelagency.local" autocomplete="username"></label><label>Пароль<input required type="password" id="loginPassword" autocomplete="current-password"></label><button class="primary" type="submit">Войти</button></form><button class="ghost" id="logoutBtn" type="button">Выйти</button><p class="hint">Данные для входа используются только во время текущей сессии и не сохраняются в браузере.</p></aside>
+  <div class="main-panel"><div id="locked" class="panel pad"><h3>Добро пожаловать!</h3><p>Войдите в качестве <strong>менеджера</strong> или <strong>туриста</strong>, чтобы получить доступ к функциям системы.</p></div>
+   <div id="managerUI" class="hide">
+     <div class="panel pad"><h3>Создать анкету для туриста</h3><form id="newForm" class="fields"><label>Название анкеты<input name="title" value="Пожелания к путешествию" required></label><label>Электронная почта туриста<input name="touristEmail" type="email" value="tourist@travelagency.local" required></label><button class="primary" type="submit">Отправить анкету</button></form></div>
+     <div class="panel pad"><h3>Анкеты туристов</h3><div id="managerForms" class="collection"></div></div>
+     <div class="panel pad"><h3>Оформить тур</h3><form id="newBooking" class="fields"><label>Имя туриста<input name="touristName" value="Турист агентства" required></label><label>Электронная почта<input name="touristEmail" type="email" value="tourist@travelagency.local" required></label><label>Тур<select name="tourId" id="bookingTourSelect"></select></label><button class="primary" type="submit">Создать заявку</button></form></div>
+     <div class="panel pad"><h3>Бронирования и статусы</h3><div id="managerBookings" class="collection"></div></div>
+     <div class="panel pad"><h3>Статистика по странам</h3><div id="stats" class="collection"></div></div>
+     <div class="panel pad"><h3>Добавить тур</h3><form id="newTour" class="fields"><label>Название тура<input name="name" required></label><label>Страна<select name="countryId" id="countrySelect"></select></label><label>Дата начала<input name="startDate" type="date" required></label><label>Дата окончания<input name="endDate" type="date" required></label><label>Стоимость (€)<input name="price" type="number" min="0" step="0.01" required></label><label>Количество мест<input name="availableSeats" type="number" min="0" value="10" required></label><label>Скидка (%)<input name="discountPercent" type="number" min="0" max="100" value="0"></label><label class="check"><input name="isHotTour" type="checkbox"> Горящий тур</label><button class="primary" type="submit">Добавить в каталог</button></form></div>
+     <div class="panel pad"><h3>Билеты</h3><div id="ticketList" class="collection"></div></div>
+   </div>
+   <div id="touristUI" class="hide">
+     <div class="panel pad"><h3>Мои анкеты</h3><div id="touristForms" class="collection"></div></div>
+     <div class="panel pad"><h3>Мой план отдыха</h3><div id="myPlan" class="collection"></div></div>
+     <div class="panel pad"><h3>Мои заявки</h3><div id="myBookings" class="collection"></div></div>
+   </div>
+  </div>
+ </div></section>
+ <div id="toast" role="status" aria-live="polite"></div>
+ <dialog id="formDetailsDialog" class="form-details-dialog" aria-labelledby="formDetailsHeading">
+   <div class="form-dialog-header"><h3 id="formDetailsHeading">Анкета туриста</h3><button id="closeFormDetails" type="button" class="ghost">Закрыть</button></div>
+   <div id="formDetailsBody" class="form-dialog-body"></div>
+   <div class="form-dialog-actions"><button id="confirmReview" type="button" class="primary hide">Подтвердить проверку</button></div>
+ </dialog>
+</main>
+<footer>Туристическое агентство · Курсовой проект
+  <details class="credits"><summary>Источники фотографий</summary>
+    <p>Фотографии предоставлены авторами через Wikimedia Commons. Используются с указанием авторства и лицензий; кадрирование для карточек выполняется средствами CSS.</p>
+    <ul>
+      <li>Париж — <a href="https://commons.wikimedia.org/wiki/File:Eiffel_Tower_from_Champ-de-Mars,_Paris_2014.jpg" target="_blank" rel="noopener noreferrer">Dennis G. Jarvis, CC BY-SA 2.0</a></li>
+      <li>Стамбул — <a href="https://commons.wikimedia.org/wiki/File:Hagia_Sophia_Istanbul_July_2022-1.jpg" target="_blank" rel="noopener noreferrer">Alvesgaspar, CC BY-SA 4.0</a></li>
+      <li>Египет — <a href="https://commons.wikimedia.org/wiki/File:Pyramids_of_Giza,_Egypt.jpg" target="_blank" rel="noopener noreferrer">Kimberlym21, CC BY-SA 4.0</a></li>
+      <li>Дубай — <a href="https://commons.wikimedia.org/wiki/File:Dubai_Burj_Khalifa.jpg" target="_blank" rel="noopener noreferrer">Bahaa aldien, CC BY-SA 4.0</a></li>
+      <li>Китай — <a href="https://commons.wikimedia.org/wiki/File:Great_Wall_of_China_(2639612640).jpg" target="_blank" rel="noopener noreferrer">Peter Dowley, CC BY 2.0</a></li>
+    </ul>
+  </details>
+</footer>
+<script src="/app.js?v=ru3" defer></script>
+</body>
+</html>

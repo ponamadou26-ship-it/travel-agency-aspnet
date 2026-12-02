@@ -1,0 +1,16 @@
+TRAVEL AGENCY — ASP.NET CORE 10 / C#
+================================
+
+1. Extraire le ZIP dans D:\User\TravelAgencyAspNet10.
+2. Ouvrir TravelAgency.sln dans Visual Studio 2026.
+3. Build Solution (Ctrl+Shift+B) et laisser restaurer les packages NuGet.
+4. Appuyer F5 avec le profil https.
+5. Ouvrir https://localhost:7221/ (interface web, pas du JSON).
+6. Manager : manager@travelagency.local / Manager123!
+7. Tourist : tourist@travelagency.local / Tourist123!
+8. Tests : Test > Test Explorer > Run All.
+9. GitHub : publier dans un NOUVEAU dépôt, pas dans l'ancien dépôt Java.
+
+NE PAS supprimer ton ancien projet Java, ton laboratoire C# ou ta base H2.
+Les mots de passe ci-dessus sont destinés exclusivement à la démonstration locale.
+Si Visual Studio affiche une erreur, envoie les PREMIÈRES lignes rouges de l'Output.
