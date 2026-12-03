@@ -54,6 +54,7 @@ public class AgencyUser
     [MaxLength(150)] public string Email { get; set; } = "";
     [MaxLength(150)] public string FullName { get; set; } = "";
     [MaxLength(20)] public string Role { get; set; } = Roles.Tourist;
+    [MaxLength(32)] public string Phone { get; set; } = "";
     public string PasswordHash { get; set; } = "";
 }
 
@@ -66,6 +67,8 @@ public class BookingApplication
     [JsonIgnore] public Tour Tour { get; set; } = null!;
     [MaxLength(24)] public string Status { get; set; } = BookingStatuses.Created;
     public decimal TotalPrice { get; set; }
+    public int Travelers { get; set; } = 1;
+    [MaxLength(24)] public string? Origin { get; set; }
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 }
 
@@ -81,6 +84,9 @@ public class TravelForm
     public int? Travelers { get; set; }
     public decimal? Budget { get; set; }
     [MaxLength(1500)] public string? Notes { get; set; }
+    [MaxLength(1000)] public string? ManagerMessage { get; set; }
+    public int? ProposedTourId { get; set; }
+    [MaxLength(24)] public string? OfferDecision { get; set; }
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 }
 
@@ -90,6 +96,10 @@ public class Ticket
     public int TourId { get; set; }
     [JsonIgnore] public Tour Tour { get; set; } = null!;
     [MaxLength(30)] public string Type { get; set; } = "AIRPLANE";
+    [MaxLength(20)] public string? Direction { get; set; }
+    [MaxLength(40)] public string? ServiceNumber { get; set; }
+    [MaxLength(40)] public string? TravelClass { get; set; }
+    public bool? IncludedInTour { get; set; }
     public DateTime DepartureDate { get; set; }
     public DateTime ArrivalDate { get; set; }
     public decimal Price { get; set; }

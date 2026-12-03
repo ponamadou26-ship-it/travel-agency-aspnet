@@ -31,22 +31,50 @@ public class ApplicationsController(AgencyDbContext db, BookingService bookingSe
     [HttpPost, Authorize(Roles = Roles.Manager)]
     public async Task<IActionResult> Create(BookingInput input)
     {
+        if (!input.ClientRequested) return BadRequest("Подтвердите, что клиент попросил оформить заявку.");
         var email = input.TouristEmail.Trim().ToLowerInvariant();
-        if (!await db.Users.AnyAsync(u => u.Email == email && u.Role == Roles.Tourist))
+        var client = await db.Users.SingleOrDefaultAsync(u => u.Email == email && u.Role == Roles.Tourist);
+        if (client is null)
             return BadRequest("Tourist account not found");
-        var (booking, error) = await bookingService.CreateAsync(input.TouristName.Trim(), email, input.TourId);
+        var (booking, error) = await bookingService.CreateAsync(client.FullName, email, input.TourId, input.Travelers, true, origin: "MANAGER_REQUEST");
         if (booking is null) return BadRequest(error);
         return CreatedAtAction(nameof(Find), new { id = booking.Id }, ApiDtos.BookingInfo(booking));
+    }
+
+    [HttpPost("me"), Authorize(Roles = Roles.Tourist)]
+    public async Task<IActionResult> CreateMine(TouristBookingInput input)
+    {
+        var email = User.Identity!.Name!;
+        var user = await db.Users.SingleOrDefaultAsync(x => x.Email == email && x.Role == Roles.Tourist);
+        if (user is null) return Unauthorized();
+        var (booking, error) = await bookingService.CreateAsync(user.FullName, email, input.TourId, input.Travelers, true, origin: "TOURIST");
+        if (booking is null) return BadRequest(error);
+        return CreatedAtAction(nameof(Find), new { id = booking.Id }, ApiDtos.BookingInfo(booking));
+    }
+
+    [HttpPost("{id:int}/cancel"), Authorize(Roles = Roles.Tourist)]
+    public async Task<IActionResult> CancelMine(int id)
+    {
+        await using var tx = await db.Database.BeginTransactionAsync();
+        var email = User.Identity!.Name!;
+        var booking = await db.Applications.Include(a => a.Tour).SingleOrDefaultAsync(a => a.Id == id && a.TouristEmail == email);
+        if (booking is null) return NotFound();
+        if (!await bookingService.ChangeStatusAsync(booking, BookingStatuses.Cancelled))
+            return Conflict("Отмена возможна только до подтверждения заявки.");
+        await tx.CommitAsync();
+        return Ok(ApiDtos.BookingInfo(booking));
     }
 
     [HttpPatch("{id:int}/status"), Authorize(Roles = Roles.Manager)]
     public async Task<IActionResult> ChangeStatus(int id, StatusInput input)
     {
+        await using var tx = await db.Database.BeginTransactionAsync();
         var booking = await db.Applications.Include(a => a.Tour).SingleOrDefaultAsync(a => a.Id == id);
         if (booking is null) return NotFound();
         var status = input.Status.Trim().ToUpperInvariant();
         if (!await bookingService.ChangeStatusAsync(booking, status))
             return Conflict($"Invalid transition: {booking.Status} -> {status}");
+        await tx.CommitAsync();
         return Ok(ApiDtos.BookingInfo(booking));
     }
 }

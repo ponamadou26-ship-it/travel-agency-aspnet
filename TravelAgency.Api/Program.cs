@@ -20,7 +20,7 @@ app.UseStaticFiles();
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
-app.MapGet("/api/health", () => Results.Ok(new { system = "Travel Agency", status = "UP", technology = "ASP.NET Core 10" }));
+app.MapGet("/api/health", () => Results.Ok(new { system = "DAYANA", status = "UP", technology = "ASP.NET Core 10" }));
 app.MapGet("/", () => Results.Redirect("/index.html"));
 await SeedData.InitializeAsync(app.Services, app.Environment);
 app.Run();

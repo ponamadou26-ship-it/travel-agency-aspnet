@@ -57,7 +57,8 @@ public class ToursController(AgencyDbContext db) : ControllerBase
         if (tour is null) return NotFound();
         if (await db.Applications.AnyAsync(a => a.TourId == id) ||
             await db.Tickets.AnyAsync(a => a.TourId == id) ||
-            await db.VacationPlanItems.AnyAsync(a => a.TourId == id))
+            await db.VacationPlanItems.AnyAsync(a => a.TourId == id) ||
+            await db.TravelForms.AnyAsync(a => a.ProposedTourId == id && a.OfferDecision == "PENDING"))
             return Conflict("Tour is referenced by bookings, tickets or plans");
         db.Tours.Remove(tour);
         await db.SaveChangesAsync();

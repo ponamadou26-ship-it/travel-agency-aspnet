@@ -21,4 +21,9 @@ public class RulesTests
     [Fact] public void NewBookingCannotBeConfirmedImmediately() => Assert.False(BookingRules.CanTransition(BookingStatuses.Created, BookingStatuses.Confirmed));
     [Fact] public void ConfirmedBookingCannotReturnToReview() => Assert.False(BookingRules.CanTransition(BookingStatuses.Confirmed, BookingStatuses.UnderReview));
     [Fact] public void ReviewedBookingCanBeRejected() => Assert.True(BookingRules.CanTransition(BookingStatuses.UnderReview, BookingStatuses.Rejected));
+    [Fact] public void FullDiscountIsZero() => Assert.Equal(0m, PriceRules.FinalPrice(100m, true, 100));
+    [Fact] public void NonHotTourIgnoresDiscount() => Assert.Equal(100m, PriceRules.FinalPrice(100m, false, 20));
+    [Fact] public void MissingDepartureIsRejected() => Assert.False(TravelFormRules.IsValidDateRange(default, new DateTime(2027, 1, 1)));
+    [Fact] public void CreatedBookingCanBeCancelled() => Assert.True(BookingRules.CanTransition(BookingStatuses.Created, BookingStatuses.Cancelled));
+    [Fact] public void CancelledBookingCannotBeConfirmed() => Assert.False(BookingRules.CanTransition(BookingStatuses.Cancelled, BookingStatuses.Confirmed));
 }

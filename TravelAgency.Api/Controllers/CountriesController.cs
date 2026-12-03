@@ -23,4 +23,15 @@ public class CountriesController(AgencyDbContext db) : ControllerBase
         await db.SaveChangesAsync();
         return Created($"/api/countries/{country.Id}", country);
     }
+    [HttpPut("{id:int}"), Authorize(Roles = Roles.Manager)]
+    public async Task<IActionResult> Update(int id, CountryInput input)
+    {
+        var country = await db.Countries.FindAsync(id);
+        if (country is null) return NotFound();
+        var name = input.Name.Trim();
+        if (string.IsNullOrWhiteSpace(name)) return BadRequest("Name required");
+        if (await db.Countries.AnyAsync(x => x.Id != id && x.Name == name)) return Conflict("Country exists");
+        country.Name = name; country.Description = input.Description ?? "";
+        await db.SaveChangesAsync(); return Ok(country);
+    }
 }
